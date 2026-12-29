@@ -18,11 +18,13 @@ The screenshots use [synthetic data](examples/synthetic-input.json). You can [re
 
 ## Get started in two steps
 
+You can use the Skill directly from the ZIP without installing it.
+
 1. On the computer with your Codex history, open the **ChatGPT app (Work or Codex)** or **Codex CLI**.
-2. Drag the [Skill ZIP](chatgpt-year-in-review.zip?raw=true) into the message box, or paste its file path in Codex CLI. Paste the prompt below and click **Send** or press **Enter**.
+2. [Download the Skill ZIP](chatgpt-year-in-review.zip?raw=true). Drag it into the ChatGPT message box or paste its path in Codex CLI. Add the prompt below and click **Send** or press **Enter**.
 
 ```text
-Install this Skill and use it to create my Codex year in review in my usual language. End with a candid letter to me.
+Use this Skill to create my year in review.
 ```
 
 ## Explore the year

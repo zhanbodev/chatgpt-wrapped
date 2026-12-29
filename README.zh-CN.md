@@ -18,11 +18,13 @@
 
 ## 两步生成年度回顾
 
+单次使用无需安装 Skill，也不用手动解压。
+
 1. 在有 Codex 使用记录的电脑上，打开 **ChatGPT App（Work / Codex）** 或 **Codex CLI**。
-2. 把[下载好的 Skill 压缩包](chatgpt-year-in-review.zip?raw=true)拖进输入框（Codex CLI 请粘贴文件路径），再粘贴下面的提示词，点击 **发送** 或按回车。
+2. [下载 Skill 压缩包](chatgpt-year-in-review.zip?raw=true)，直接拖进 ChatGPT 输入框（Codex CLI 请粘贴文件路径）。在同一条消息里输入下面这句话，点击 **发送** 或按回车。
 
 ```text
-请安装这个 Skill，用我平时最常用的语言生成今年的 Codex 年度回顾，最后给我写一封坦诚的信。
+用这个 Skill 生成我的年度回顾。
 ```
 
 ## 探索这一年
