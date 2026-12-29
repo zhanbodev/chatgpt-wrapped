@@ -16,17 +16,14 @@
 
 文档配图全部使用[模拟数据](examples/synthetic-input.json)。你可以[在本机生成示例](#sample)，无需读取个人记录。
 
-## 生成自己的年报
+## 两步生成年度回顾
 
-1. 下载 [chatgpt-year-in-review.zip](chatgpt-year-in-review.zip?raw=true)，在保存了 Codex 历史的那台电脑上，打开 ChatGPT 桌面端的本地任务。
-2. 把 ZIP 拖进对话框，发送下面这段话。如果客户端无法解压附件，先在本地解压，再让助手读取包含 `SKILL.md` 的文件夹。
-3. 助手会用你常用的语言询问交付方式。选择 **本地预览** 或 **发布到仅自己可见的 Sites**。两种方式都会保留可独立打开的 HTML。
+1. 在有 Codex 使用记录的电脑上，打开 **ChatGPT App（Work / Codex）** 或 **Codex CLI**。
+2. 把[下载好的 Skill 压缩包](chatgpt-year-in-review.zip?raw=true)拖进输入框（Codex CLI 请粘贴文件路径），再粘贴下面的提示词，点击 **发送** 或按回车。
 
-> 请使用附件里的 ChatGPT Year in Review Skill，根据我本机的 Codex 会话生成年度回顾。用我平时最常用的语言，告诉我这一年有哪些变化，最后给我写一封坦诚的信。
-
-你也可以指定年份、时区或语言。如果想长期使用，可以把解压后的 `chatgpt-year-in-review` 文件夹放进 `~/.agents/skills/`，之后输入 `$chatgpt-year-in-review` 调用。详见 [OpenAI 本地 Skill 指南](https://learn.chatgpt.com/docs/build-skills)。
-
-运行需要本机文件访问权限，以及支持 Zstandard 的 Node.js 环境，推荐 Node 24。无需安装 npm 依赖，也无需额外配置 API 密钥。
+```text
+请安装这个 Skill，用我平时最常用的语言生成今年的 Codex 年度回顾，最后给我写一封坦诚的信。
+```
 
 ## 探索这一年
 

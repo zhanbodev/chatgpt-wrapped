@@ -16,17 +16,14 @@ What changed between your busiest month and your quietest one? Which conversatio
 
 The screenshots use [synthetic data](examples/synthetic-input.json). You can [render the demo locally](#sample) without reading any personal records.
 
-## Make your own
+## Get started in two steps
 
-1. Download [chatgpt-year-in-review.zip](chatgpt-year-in-review.zip?raw=true). Use a local task in the ChatGPT desktop app on the computer that holds your Codex history.
-2. Attach the ZIP and send the prompt below. If your client cannot unpack attachments, extract the ZIP and point the local task to the folder containing `SKILL.md`.
-3. Choose **Local preview** or **Private Site** when asked. The assistant runs the scripts and returns a standalone HTML file.
+1. On the computer with your Codex history, open the **ChatGPT app (Work or Codex)** or **Codex CLI**.
+2. Drag the [Skill ZIP](chatgpt-year-in-review.zip?raw=true) into the message box, or paste its file path in Codex CLI. Paste the prompt below and click **Send** or press **Enter**.
 
-> Use the attached ChatGPT Year in Review skill to build my annual report from local Codex sessions. Use the language I normally use. Tell me what changed over the year and write me a candid letter.
-
-You can specify a year, time zone or language. For a reusable local installation, put the extracted `chatgpt-year-in-review` folder under `~/.agents/skills/` and invoke `$chatgpt-year-in-review`. See [OpenAI’s local skills guide](https://learn.chatgpt.com/docs/build-skills).
-
-The skill needs access to local session files and a Node.js runtime with Zstandard support. Node 24 is recommended. There are no npm dependencies and no separate API key to configure.
+```text
+Install this Skill and use it to create my Codex year in review in my usual language. End with a candid letter to me.
+```
 
 ## Explore the year
 
