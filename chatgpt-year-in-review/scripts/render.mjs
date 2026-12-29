@@ -6,6 +6,7 @@ const asset = name => readFile(new URL('../assets/' + name, import.meta.url), 'u
 // come from the bundled template, even for a report rendered offline.
 const { year, locale, strings, githubUrl, insights, letter: paragraphs, statistics: data } = await readLanguage();
 if (!data) throw new Error('Run analyze.mjs before rendering report.json.');
+if (Object.hasOwn(data,'writingContext')) throw new Error('Keep private writing context outside statistics.');
 if (data.year !== year || data.locale !== locale) throw new Error('Year or locale changed. Prepare a new report and analyze again.');
 
 const count = n => Number.isSafeInteger(n) && n>=0;

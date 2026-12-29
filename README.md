@@ -14,6 +14,8 @@
 
 What changed between your busiest month and your quietest one? Which conversations were worth opening again the next day? **ChatGPT Year in Review** turns the Codex records on your computer into an interactive report and a personal letter in the language you usually use.
 
+For the letter, the assistant looks for details across the year. It can connect an early question to a choice you made months later, using relevant memories and past conversations available in the current environment. Only local Codex records count toward the charts.
+
 The screenshots use [synthetic data](examples/synthetic-input.json). You can [render the demo locally](#sample) without reading any personal records.
 
 ## Get started in two steps
@@ -26,6 +28,8 @@ You can use the Skill directly from the ZIP without installing it.
 ```text
 Use this Skill to create my year in review.
 ```
+
+For a review based on aggregate statistics alone, add “Skip memories and conversation excerpts.” A ChatGPT export is optional. If you choose to supply conversation JSON, the assistant can use it for the writing even when the app cannot retrieve older chats.
 
 ## Explore the year
 
@@ -56,11 +60,12 @@ The scanner reads `sessions/` and `archived_sessions/` under `CODEX_HOME`, norma
 | Artifact | Contents | Handling |
 |---|---|---|
 | Session logs | Original local records | Read by the local scanner. Do not upload them. |
-| `report.json` | Aggregate series, model names, localized copy, observations and letter | Private working file. The assistant uses the aggregate digest to write the narrative. |
+| Writing context | Short samples of user messages, plus relevant history and memories the host makes available | Processed in the current model session. The scripts keep excerpts out of the report files. |
+| `report.json` | Aggregate series, model names, localized copy, observations and letter | Private working file. The prose may describe personal experiences. |
 | `index.html` | Interactive report, daily activity and letter | Opens offline. Only this report goes to Sites if you explicitly choose private publishing. |
 | PNG | Headline totals and your selected visualization | Only **Models** includes model names. All four omit the letter, project paths and private Site URL. |
 
-Local preview keeps the report off Sites. The assistant still processes the summary in your current model session. If Sites is unavailable, you keep the HTML.
+The personalized workflow uses `analyze.mjs --with-context`. It prints a filtered sample from different months to the current model session. Filters cannot recognize every sensitive detail. Running `analyze.mjs` without this flag returns only statistics. Local preview keeps the report off Sites. Review the prose before choosing to publish.
 
 <a id="sample"></a>
 

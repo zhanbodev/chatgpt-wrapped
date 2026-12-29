@@ -50,16 +50,16 @@ export function increment(info, state) {
 const maxLine = 512 * 1024;
 const maxMessage = 4000;
 const ignored = /^\s*(?:# AGENTS\.md instructions|<(?:environment_context|turn_aborted|permissions instructions|app-context|instructions|subagent_notification|collaboration_mode|skill|system-reminder|developer_message|user_shell_command|local-command|image |\/image|ide_opened_file|ide_selection)\b)/i;
-function userTags(p, truncated, classify) {
+function userText(p, truncated) {
   const parts = typeof p.message === 'string' ? [p.message]
     : (Array.isArray(p.content) ? p.content : []).map(c => c?.text).filter(t => typeof t === 'string');
   let text = parts.filter(t => !ignored.test(t)).map(t => t.split(/## My request(?: for Codex)?:/i).at(-1)).join(' ').trim();
   if (!text && !truncated && !p.content?.some?.(c => c?.type === 'input_image') && !p.images?.length) return;
   text = text.slice(0, maxMessage).replace(/`{3}[\s\S]*?(?:`{3}|$)|https?:\/\/\S+/g, ' ');
-  return classify(text);
+  return text;
 }
 
-function reader(path, stats, seen, classify) {
+function reader(path, stats, seen, classify, onPrompt) {
   const d = stats.diagnostics;
   const state = { id: path, inherited: false };
   const requests = [], messages = [];
@@ -111,8 +111,10 @@ function reader(path, stats, seen, classify) {
       if (!copied && delta?.total) stats.tokens(state.id, timestamp, p.model || state.model, delta);
     } else if (!copied && ((type === 'event_msg' && p.type === 'user_message') ||
                           (type === 'response_item' && p.role === 'user'))) {
-      const tags = userTags(p, truncated, classify);
-      if (tags) (type === 'event_msg' ? messages : requests).push([timestamp, tags]);
+      const text = userText(p, truncated);
+      if (text !== undefined) (type === 'event_msg' ? messages : requests).push([
+        timestamp, classify(text), onPrompt && !truncated ? text : undefined
+      ]);
     }
   }
   return {
@@ -121,16 +123,19 @@ function reader(path, stats, seen, classify) {
     finish() {
       // Legacy CLI logs mirror each user message in two event formats.
       const source = messages.length >= requests.length ? messages : requests;
-      for (const [timestamp, tags] of source) stats.prompt(state.id, timestamp, tags);
+      for (const [timestamp, tags, text] of source) {
+        stats.prompt(state.id, timestamp, tags);
+        if (text) onPrompt(state.id, timestamp, text);
+      }
     },
   };
 }
 
-async function scanFile(path, stats, seen, classify) {
+async function scanFile(path, stats, seen, classify, onPrompt) {
   const input = createReadStream(path, { highWaterMark: 256 * 1024 });
   const stream = path.endsWith('.zst') ? input.pipe(createZstdDecompress({ chunkSize: 256 * 1024 })) : input;
   if (stream !== input) input.on('error', err => stream.destroy(err));
-  const file = reader(path, stats, seen, classify);
+  const file = reader(path, stats, seen, classify, onPrompt);
   let pending = [], length = 0;
   try {
     for await (const chunk of stream) {
@@ -162,7 +167,7 @@ async function scanFile(path, stats, seen, classify) {
   }
 }
 
-export async function scan({ home, year, timeZone, language, onProgress }) {
+export async function scan({ home, year, timeZone, language, onProgress, onPrompt }) {
   const files = [];
   for (const dir of ['sessions', 'archived_sessions']) await findFiles(join(home, dir), files);
   const stats = createStats(year, timeZone, language?.strings.unknown);
@@ -173,7 +178,7 @@ export async function scan({ home, year, timeZone, language, onProgress }) {
   let next = 0, done = 0;
   async function worker() {
     while (next < files.length) {
-      await scanFile(files[next++], stats, seen, classify);
+      await scanFile(files[next++], stats, seen, classify, onPrompt);
       onProgress?.(++done, files.length);
     }
   }

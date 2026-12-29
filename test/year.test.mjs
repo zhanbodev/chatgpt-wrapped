@@ -163,6 +163,67 @@ test('broken chart totals and invalid narrative keys fail before writing HTML',a
   await assert.rejects(readFile(join(cwd,'index.html')),/ENOENT/);
 });
 
+test('private context follows the selected year and thread without changing statistics or the HTML',async t=>{
+  const cwd=await workspace(t);
+  run(cwd,'prepare','en','2026');
+  const before=await readFile(join(cwd,'report.json'),'utf8');
+  const start='Could we sketch a simple field notebook?';
+  const follow='Leave space for sketches on the next page.';
+  const mirror=text=>line('event_msg',{type:'user_message',message:text});
+  await writeFile(join(cwd,'sessions','one.jsonl'),[
+    meta('private-thread-id'),prompt('Old private details','2025-03-11T12:00:00Z'),
+    prompt(start),mirror(start),usage(20,20),
+    prompt(follow,'2026-01-05T10:00:00Z'),prompt('A new cover for the notebook',feb),
+    line('response_item',{role:'assistant',content:[{text:'Private invented result'}]})
+  ].join('\n'));
+  await writeFile(join(cwd,'archived_sessions','skip.jsonl'),[
+    meta('auto',{source:'subagent'}),prompt('Private background task')
+  ].join('\n'));
+  const ordinary=JSON.parse(run(cwd,'analyze'));
+  assert.ok(!('writingContext' in ordinary));
+  const standard=await readFile(join(cwd,'report.json'),'utf8');
+  await writeFile(join(cwd,'report.json'),before);
+  const {writingContext,...digest}=JSON.parse(run(cwd,'analyze','--with-context'));
+  assert.deepEqual(digest,ordinary);
+  assert.deepEqual(writingContext.codex[0],[{day:'2026-01-01',text:start},{day:'2026-01-05',text:follow}]);
+  assert.equal(writingContext.codex.length,2);
+  assert.doesNotMatch(JSON.stringify(writingContext),/private-thread-id|Private|Old private/);
+  const focus=JSON.parse(run(cwd,'analyze','--context-only','--month','2','--find','COVER'));
+  assert.deepEqual(focus.writingContext.codex,[[{day:'2026-02-01',text:'A new cover for the notebook'}]]);
+  assert.equal(await readFile(join(cwd,'report.json'),'utf8'),standard);
+  assert.doesNotMatch(standard,/notebook|sketches|private-thread-id|writingContext/);
+  await edit(cwd,r=>{r.letter=['One observation.'];r.statistics.writingContext=writingContext;});
+  assert.throws(()=>run(cwd,'render'),/private writing context/);
+  await edit(cwd,r=>{delete r.statistics.writingContext;});
+  run(cwd,'render');
+  assert.doesNotMatch(await readFile(join(cwd,'index.html'),'utf8'),/notebook|sketches|private-thread-id|writingContext/);
+});
+
+test('selected exports contribute only visible user turns on the active branch and never inflate charts',async t=>{
+  const cwd=await workspace(t);
+  run(cwd,'prepare','en','2026');
+  await writeFile(join(cwd,'sessions','a.jsonl'),[meta('a'),prompt('Draw a weekly plan'),usage(14,14)].join('\n'));
+  const message=(parent,role,text,day,hidden=false)=>({
+    parent,message:{author:{role},create_time:Date.parse(day)/1000,metadata:{is_visually_hidden_from_conversation:hidden},
+      content:{content_type:'multimodal_text',parts:[text,{asset_pointer:'not visible'}]}}
+  });
+  const history=[{title:'Private title',current_node:'last',mapping:{
+    first:message(null,'user','Yesterday I started keeping bees.',feb),
+    old:message('first','user','Deleted alternative',feb),
+    generated:message('first','assistant','Invented a success story',feb),
+    hidden:message('generated','user','Hidden private context',feb,true),
+    last:message('hidden','user','I switched to outdoor sketching.','2026-02-17T13:00:00Z')
+  }}];
+  await writeFile(join(cwd,'conversations.json'),JSON.stringify(history));
+  assert.throws(()=>run(cwd,'analyze','--history','conversations.json'),/context mode/);
+  const output=JSON.parse(run(cwd,'analyze','--with-context','--history','conversations.json'));
+  assert.equal(output.prompts,1);
+  assert.equal(output.usage.total,14);
+  assert.deepEqual(output.writingContext.chatgpt,[[{day:'2026-02-01',text:'Yesterday I started keeping bees.'},
+    {day:'2026-02-17',text:'I switched to outdoor sketching.'}]]);
+  assert.doesNotMatch(await readFile(join(cwd,'report.json'),'utf8'),/bees|sketching|private context|alternative/);
+});
+
 test('language overrides work across classification and rendering, without leaking search terms',async t=>{
   const cwd=await workspace(t);
   run(cwd,'prepare','zh-CN','2026');
