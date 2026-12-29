@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT Year in Review"
+  short_description: "A personal year in review based on your local Codex sessions"
+  default_prompt: "Use $chatgpt-year-in-review to build my report in the language I normally use. Fill the supplied template using my local Codex activity, write me a candid letter, and ask me in my usual language whether to preview locally or publish a private ChatGPT Site."

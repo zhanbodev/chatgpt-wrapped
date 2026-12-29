@@ -1,0 +1,30 @@
+.DS_Store
+node_modules/
+*.tgz
+.env
+.env.*
+
+# Local workspaces, source logs and private report inputs
+.preview/
+sites/
+.codex/
+*.jsonl
+*.jsonl.zst
+year-data.json
+report.json
+report.*.tmp
+insights.json
+language.json
+letter.txt
+
+# Keep the HTML template and the synthetic screenshots in the repository.
+*.html
+!/chatgpt-year-in-review/assets/report.html
+*.png
+!/docs/images/en-*.png
+!/docs/images/zh-*.png
+*.mp4
+
+# Only the distributable Skill ZIP belongs in source control.
+*.zip
+!/chatgpt-year-in-review.zip
