@@ -524,7 +524,7 @@ body.still *,body.still *::after {transition:none!important;animation:none!impor
 .studio {display:grid;grid-template-columns:minmax(0,1.37fr) minmax(365px,1fr);min-height:clamp(545px,67dvh,606px)}
 .preview {
   position:relative;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 52% 50%,color-mix(in srgb,var(--aura) 22%,#0e1013),#0c0d10 76%);
+  background:radial-gradient(ellipse at 52% 50%,color-mix(in srgb,#396978 22%,#0e1013),#0c0d10 76%);
   overflow:hidden;padding:34px 30px 54px;
 }
 .preview:before {content:"";position:absolute;inset:0;background:radial-gradient(#ffffff22 .8px,transparent 1px) 0 0/16px 16px;opacity:.5}
@@ -591,3 +591,12 @@ body.still *,body.still *::after {transition:none!important;animation:none!impor
   #bars {grid-template-columns:1fr 1fr;gap:16px}
   #bars .barName {font-size:.86rem}
 }
+
+#poster {cursor:zoom-in}
+#sharing.enlarged {width:fit-content;max-width:96vw;border:0;background:transparent;overflow:visible}
+#sharing.enlarged .studio,#sharing.enlarged .settings {display:contents}
+#sharing.enlarged .settings>:not(#closeShare),#sharing.enlarged #dimensions {display:none}
+#sharing.enlarged .preview {height:auto;overflow:visible;background:none;padding:0}
+#sharing.enlarged .preview:before {display:none}
+#sharing.enlarged #poster {max-width:96vw;max-height:92dvh;cursor:zoom-out}
+#sharing.enlarged #closeShare {right:6px;top:6px;background:#0d0d11c9;border:1px solid #fff2}

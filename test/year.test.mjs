@@ -196,6 +196,20 @@ test('language overrides work across classification and rendering, without leaki
   assert.doesNotMatch(html,/交互样式|回归检查|%%[a-zA-Z0-9]+%%/);
 });
 
+test('original v1 reports can still be rendered, while partial new poster translations fail',async t=>{
+  const cwd=await workspace(t);
+  const file=join(cwd,'report.json');
+  const data=JSON.parse(await readFile(new URL('../examples/synthetic-input.json',import.meta.url),'utf8'));
+  for(const key of ['modelPrivacy','quarterLabel','portion','tiedModels'])delete data.strings[key];
+  await writeFile(file,JSON.stringify(data));
+  run(cwd,'render');
+  const html=await readFile(join(cwd,'index.html'),'utf8');
+  assert.ok(html.includes(newReport('en',2026).strings.modelPrivacy));
+  data.strings.portion='%';
+  await writeFile(file,JSON.stringify(data));
+  await assert.rejects(readLanguage(file),/strings.modelPrivacy/);
+});
+
 test('incomplete localization reports the exact key, and supports reordered placeholders', async t=>{
   const cwd=await workspace(t);
   const file=join(cwd,'report.json');

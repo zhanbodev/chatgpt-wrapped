@@ -151,7 +151,7 @@
   <dialog id="sharing" aria-labelledby="shareHeading">
     <div class="studio">
       <div class="preview">
-        <canvas id="poster" role="img" aria-label="%%preview%%"></canvas>
+        <canvas id="poster" tabindex="0" role="button" aria-expanded="false" aria-label="%%preview%%"></canvas>
         <span id="dimensions"></span>
       </div>
       <div class="settings">
@@ -189,6 +189,7 @@
 %%LETTER%%
 %%WHEEL%%
 %%MOTION%%
-%%STORY%%</script>
+%%STORY%%
+setupSharing();</script>
 </body>
 </html>

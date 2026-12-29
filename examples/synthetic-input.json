@@ -163,7 +163,7 @@
     "copyImage": "Copy image",
     "more": "More",
     "aurora": "Terrain",
-    "sharePrivacy": "Only annual totals and a graphic are shared. Your letter and report link stay private.",
+    "sharePrivacy": "Only the pictured statistics are shared. No letter or private link.",
     "saved": "PNG download started.",
     "copied": "Poster copied. Paste it into your post.",
     "copyFallback": "Your browser cannot copy this image. Download the PNG instead.",
@@ -178,7 +178,11 @@
     "hourDial": "Hours",
     "monthWave": "Monthly",
     "topShare": "Top model",
-    "peakTime": "Peak hour"
+    "peakTime": "Peak hour",
+    "modelPrivacy": "This poster shows model names and token usage. Check them before sharing.",
+    "quarterLabel": "Quarter",
+    "portion": "Yearly share",
+    "tiedModels": "Tied for first"
   },
   "keywords": {
     "design": [

@@ -43,7 +43,9 @@ Use this Skill to create my year in review.
 
 ![Poster preview and four dark, data-driven designs in the share panel](docs/images/en-sharing.png)
 
-Pick **Terrain**, **Models**, **Hours** or **Monthly**. All four use the report’s dark background and colored particles. Export a PNG in 16:9, 1:1, 4:5 or 9:16.
+**Terrain** pairs your yearly totals with an uninterrupted skyline. **Models** highlights the leader and ranks up to three models by token count and share of the year. **Hours** shows your peak hour and message counts by time of day. **Monthly** compares twelve months of token usage and the four quarterly totals.
+
+Click the preview to enlarge it. Export a PNG in 16:9, 1:1, 4:5 or 9:16.
 
 The share panel can copy an image, prepare an X draft, or hand the PNG to your device’s share sheet. Instagram must be available as a share target to receive the file directly. Otherwise, download the PNG and attach it yourself. You decide when to post.
 
@@ -56,7 +58,7 @@ The scanner reads `sessions/` and `archived_sessions/` under `CODEX_HOME`, norma
 | Session logs | Original local records | Read by the local scanner. Do not upload them. |
 | `report.json` | Aggregate series, model names, localized copy, observations and letter | Private working file. The assistant uses the aggregate digest to write the narrative. |
 | `index.html` | Interactive report, daily activity and letter | Opens offline. Only this report goes to Sites if you explicitly choose private publishing. |
-| PNG | Headline totals and your selected visualization | Review before sharing. It omits the letter, model names, project paths and private Site URL. |
+| PNG | Headline totals and your selected visualization | Only **Models** includes model names. All four omit the letter, project paths and private Site URL. |
 
 Local preview keeps the report off Sites. The assistant still processes the summary in your current model session. If Sites is unavailable, you keep the HTML.
 

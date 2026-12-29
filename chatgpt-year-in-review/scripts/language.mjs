@@ -15,6 +15,20 @@ export async function readLanguage(file='report.json') {
   const language = JSON.parse(await readFile(file,'utf8'));
   if (language.version !== english.version) throw new Error('Start from the current report.template.json.');
   newReport(language.locale, language.year);
+  // Original v1 reports predate the four poster labels. Reuse their own
+  // translations when rendering so existing reports do not need a new scan.
+  const labels = language.strings;
+  const posterKeys = ['modelPrivacy','quarterLabel','portion','tiedModels'];
+  if (labels && posterKeys.every(key=>!Object.hasOwn(labels,key))) {
+    if (new Intl.Locale(language.locale).language === 'en') {
+      for (const key of posterKeys) labels[key] = english.strings[key];
+    } else {
+      labels.modelPrivacy = labels.preview + ' · ' + labels.modelUsage + ' · ' + labels.tokens;
+      labels.quarterLabel = labels.q1 + '–' + labels.q4;
+      labels.portion = '%';
+      labels.tiedModels = '= #1';
+    }
+  }
   for (const [key, original] of Object.entries(english.strings)) {
     const value = language.strings?.[key];
     if (typeof value !== 'string' || !value.trim() || slots(value) !== slots(original)) {

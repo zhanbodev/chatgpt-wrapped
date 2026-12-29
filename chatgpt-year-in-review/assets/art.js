@@ -154,7 +154,7 @@ function rings(canvas,rows,selected,side=canvas.clientWidth,dpr) {
   let start=-PI/2;
   for(const [idx,row] of rows.entries()){
     const angle=row.total/total*2*PI;
-    const active=idx===selected;
+    const active=idx===selected || row.tied;
     ctx.fillStyle=palette[idx%palette.length];
     for(let n=0;n<26;n++) {
       const r=radius*((active?.565:.54)+(active?.4:.34)*n/25);
@@ -174,7 +174,7 @@ function rings(canvas,rows,selected,side=canvas.clientWidth,dpr) {
   ctx.globalAlpha=1;
 }
 
-function dial(canvas, values, selected, group=-1,side=canvas.clientWidth,dpr,labels=true) {
+function dial(canvas, values, selected, group=-1,side=canvas.clientWidth,dpr,labels=true,periodColors=null) {
   const ctx=chartInk(canvas,side,dpr), radius=side/2;
   const max=Math.max(1,...values);
   ctx.translate(radius,radius);
@@ -185,7 +185,9 @@ function dial(canvas, values, selected, group=-1,side=canvas.clientWidth,dpr,lab
     const angle=hr/24*PI*2-PI/2;
     for(let level=0;level<=28;level++) {
       const r=radius*(.426+.408*level/28);
-      ctx.fillStyle=level>count?'#17181e':hr===selected?'#fff':spectrum[Math.round((level/28)*220+14)];
+      const ink=periodColors?periodColors[Math.floor(hr/6)]:spectrum[Math.round((level/28)*220+14)];
+      ctx.fillStyle=level>count?'#17181e':hr===selected?'#fff':ink;
+      if(periodColors)ctx.globalAlpha=level>count||hr===selected?1:.6+.4*level/28;
       const span=2*PI/24;
       const dots=Math.floor(r*span/(radius*.016));
       for(let i=1;i<dots;i++){
